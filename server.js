@@ -1,0 +1,19 @@
+const express=require('express'),multer=require('multer'),QRCode=require('qrcode'),fs=require('fs'),path=require('path'),crypto=require('crypto');
+const app=express(),PORT=process.env.PORT||3000,ADMIN_PASSWORD=process.env.ADMIN_PASSWORD;
+const DATA=path.join(__dirname,'data'),UPLOADS=path.join(DATA,'uploads'),DB=path.join(DATA,'sessions.json');
+fs.mkdirSync(UPLOADS,{recursive:true});if(!fs.existsSync(DB))fs.writeFileSync(DB,'[]');
+app.use(express.json({limit:'1mb'}));app.use(express.static(path.join(__dirname,'public')));
+function read(){try{return JSON.parse(fs.readFileSync(DB));}catch{return []}}
+function write(s){const tmp=DB+'.tmp';fs.writeFileSync(tmp,JSON.stringify(s,null,2));fs.renameSync(tmp,DB)}
+function auth(req,res,next){if(!ADMIN_PASSWORD)return res.status(503).json({error:'Configure ADMIN_PASSWORD on the host.'});if(req.headers['x-monea-password']!==ADMIN_PASSWORD)return res.status(401).json({error:'Unauthorized'});next()}
+function purgeExpired(){let ss=read(),now=Date.now(),keep=[];for(const s of ss){if(Date.parse(s.expiresAt)<=now){for(const p of s.photos||[]){try{fs.unlinkSync(path.join(UPLOADS,path.basename(p.file)))}catch{}}}else keep.push(s)}if(keep.length!==ss.length)write(keep)}
+purgeExpired();setInterval(purgeExpired,60*60*1000).unref();
+const storage=multer({storage:multer.diskStorage({destination:(req,f,cb)=>cb(null,UPLOADS),filename:(req,f,cb)=>cb(null,crypto.randomUUID()+path.extname(f.originalname).toLowerCase())}),limits:{fileSize:12*1024*1024,files:80},fileFilter:(req,f,cb)=>cb(null, /^image\/(jpeg|png|webp)$/.test(f.mimetype))});
+app.get('/api/health',(req,res)=>res.json({ok:true,brand:'MONÉA STUDIO'}));
+app.post('/api/sessions',auth,async(req,res)=>{try{const {eventName,eventDate}=req.body||{};if(typeof eventName!=='string'||!eventName.trim()||eventName.length>160)return res.status(400).json({error:'Enter an event name (max 160 characters).'});const code=crypto.randomBytes(10).toString('hex'),token=crypto.randomBytes(32).toString('hex');const s={code,token,eventName:eventName.trim(),eventDate:eventDate||'',createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+30*86400000).toISOString(),photos:[]};const ss=read();ss.push(s);write(ss);const url=`${req.protocol}://${req.get('host')}/g/${code}?t=${token}`,qr=await QRCode.toDataURL(url,{width:512,margin:2});res.json({session:{code,eventName:s.eventName,eventDate:s.eventDate,expiresAt:s.expiresAt},url,qr})}catch(e){res.status(500).json({error:'Could not create session.'})}});
+app.post('/api/sessions/:code/photos',auth,(req,res)=>{storage.array('photos',80)(req,res,err=>{if(err)return res.status(400).json({error:'Upload failed. Use JPG, PNG or WebP images under 12 MB each.'});const ss=read(),s=ss.find(x=>x.code===req.params.code);if(!s){(req.files||[]).forEach(f=>fs.unlinkSync(f.path));return res.status(404).json({error:'Session not found.'})}const added=(req.files||[]).map(f=>({name:f.originalname,file:f.filename}));s.photos.push(...added);write(ss);res.json({added:added.length})})});
+app.get('/api/sessions',auth,(req,res)=>res.json(read().map(s=>({code:s.code,eventName:s.eventName,eventDate:s.eventDate,expiresAt:s.expiresAt,photoCount:s.photos.length}))));
+app.get('/api/session/:code',(req,res)=>{const s=read().find(x=>x.code===req.params.code);if(!s||s.token!==req.query.t||Date.now()>=Date.parse(s.expiresAt))return res.status(404).json({error:'Link invalid or expired'});res.json({eventName:s.eventName,eventDate:s.eventDate,expiresAt:s.expiresAt,photos:s.photos})});
+app.get('/photo/:file',(req,res)=>{const f=path.basename(req.params.file),full=path.join(UPLOADS,f);if(!fs.existsSync(full))return res.status(404).end();res.sendFile(full)});
+app.get('/g/:code',(req,res)=>res.sendFile(path.join(__dirname,'public','guest.html')));
+app.listen(PORT,()=>console.log('MONÉA STUDIO running on port '+PORT));
