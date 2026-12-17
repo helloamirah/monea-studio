@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONÉA STUDIO</title>
+<style>
+:root{--espresso:#2b160f;--cocoa:#4a281b;--brown:#6f4029;--bronze:#b47b4c;--champagne:#e5c49a;--cream:#fbf4eb;--muted:#9b7d68;--line:#ddc2a5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#382219;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#fffaf3 0%,#f3e6d8 48%,#e8d4c1 100%)}
+.wrap{max-width:720px;margin:auto;padding:22px 18px 40px}
+.brand{text-align:center;padding:28px 14px 26px;margin:0 auto 22px;position:relative;border-radius:0 0 28px 28px;background:linear-gradient(135deg,#24120d 0%,#56301e 36%,#2b160f 68%,#70452c 100%);color:#fff3e3;box-shadow:0 14px 32px rgba(49,25,14,.2);overflow:hidden}
+.brand:before,.brand:after{content:"";position:absolute;left:-10%;width:120%;height:1px;background:linear-gradient(90deg,transparent,#d6ad7d,transparent)}.brand:before{top:12px}.brand:after{bottom:12px}
+.brand b{font:30px Georgia,serif;letter-spacing:7px;color:#f7e6d1;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.tag{font:italic 15px Georgia;color:#e4c5a4;margin-top:10px;letter-spacing:.4px}
+h1{text-align:center;font:clamp(29px,6vw,40px) Georgia,serif;letter-spacing:.5px;color:var(--espresso);margin:24px 0 8px}
+.eyebrow{text-align:center;color:#966443;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin:0 0 26px}
+.panel{background:linear-gradient(145deg,rgba(255,251,246,.98),rgba(246,234,220,.97));border:1px solid var(--line);border-radius:24px;padding:24px;margin:17px 0;box-shadow:0 14px 36px rgba(74,40,27,.09),inset 0 1px 0 rgba(255,255,255,.9)}
+.panel h2{font:23px Georgia,serif;color:var(--cocoa)}
+label{display:block;font-weight:600;margin:16px 0 8px;color:#68412d;font-size:14px;letter-spacing:.2px}
+input,select{padding:15px;border:1px solid #d7b99a;border-radius:13px;width:100%;font-size:16px;background:#fffaf4;color:#3c2519}
+button{border:1px solid #9a6540;border-radius:14px;padding:16px;background:linear-gradient(120deg,#7b482d,#3a1e14 58%,#6b3c26);color:#fff4e8;font-weight:bold;width:100%;margin:10px 0;cursor:pointer;font-size:14px;letter-spacing:.5px;box-shadow:0 7px 16px rgba(58,30,20,.18)}
+button.alt{background:linear-gradient(135deg,#f7eadb,#ead3bb);color:#593522;border-color:#cba783;box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.themes{display:flex;gap:12px;margin:12px 0}.theme{flex:1;padding:17px 10px;border-radius:15px;border:1px solid #d8c2a9;text-align:center;cursor:pointer;font-size:13px;color:#563723}.theme.sel{border:2px solid #a96d40;box-shadow:0 0 0 3px rgba(169,109,64,.13)}.champ{background:linear-gradient(135deg,#fff8ed,#e9cda8)}.blue{background:linear-gradient(135deg,#edf3fb,#b6c8df);color:#203f61}
+#shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}#shots figure{margin:0;position:relative}#shots img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:13px;display:block;border:1px solid #ddc5aa;box-shadow:0 5px 14px rgba(67,37,23,.1)}#shots figcaption{text-align:center;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8b6349;padding:8px}
+.hint,.note{text-align:center;font-size:13px;color:#8b6d58;line-height:1.7}.status{text-align:center;font-size:13px;margin:14px 0;color:#71452d}
+.strip{width:min(100%,280px);height:auto;margin:16px auto;display:block;border-radius:8px;box-shadow:0 10px 28px rgba(50,25,14,.2);background:#fff}.hidden{display:none!important}
+.gallery-intro{text-align:center;margin-bottom:18px}.gallery-intro .overline{font-size:10px;letter-spacing:3px;color:#a16b43;text-transform:uppercase;margin-bottom:10px}.gallery-intro h2{margin:0;font:27px Georgia,serif;letter-spacing:1.3px;color:#3a2016}.gallery-intro p{margin:10px auto 0;max-width:440px}
+.gallery-input{background:linear-gradient(135deg,#f7eadb,#fdf8f1);border:1px dashed #b9865d;border-radius:16px;padding:15px}
+.footer-mark{text-align:center;color:#916d53;font:11px Georgia,serif;letter-spacing:2px;margin-top:30px}
+@media(max-width:420px){.themes{flex-direction:column}.panel{padding:20px}.brand b{font-size:26px;letter-spacing:5px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="brand"><b>MONÉA STUDIO</b><div class="tag">A little moment. A lasting memory.</div></header>
+<h1>Your moments, beautifully framed.</h1><p class="eyebrow">THE MONÉA PHOTO EXPERIENCE</p>
+<section class="panel">
+  <div class="gallery-intro"><div class="overline">01 — Photo selection</div><h2>SELECT YOUR PHOTOS</h2><p class="hint">Choose only the guest’s four photos from your Canon EOS R50 gallery. Please do not select your MONÉA logo.</p></div>
+  <label for="gallery">Choose 4 photos from your gallery</label>
+  <div class="gallery-input"><input id="gallery" type="file" accept="image/*" multiple></div>
+  <div class="status" id="status">Your four selected photos will appear here.</div>
+  <div id="shots"></div>
+</section>
+<section class="panel">
+  <label for="event">Event title</label><input id="event" value="CHARLIE DIVISION COHESION 2026" maxlength="55">
+  <label for="filter">Photo filter</label><select id="filter"><option value="none">Natural</option><option value="warm">Golden Glow</option><option value="mono">Classic Black &amp; White</option><option value="soft">Soft Romance</option></select>
+  <label>Strip design</label><div class="themes"><div class="theme champ sel" data-theme="champ">Champagne &amp; Gold</div><div class="theme blue" data-theme="blue">Midnight Blue &amp; Silver</div></div>
+  <button id="make" disabled>Create photostrip preview</button>
+</section>
+<section class="panel hidden" id="result">
+  <h2 style="font:21px Georgia;text-align:center;margin:0">Your finished photostrip</h2>
+  <canvas id="strip" class="strip"></canvas>
+  <button id="download">Download photostrip to this tablet</button>
+  <p class="note">Your downloaded image is saved using your browser's normal download process.</p>
+  <button class="alt" id="reset">Start another guest's strip</button>
+</section>
+<div class="footer-mark">MONÉA STUDIO&nbsp; · &nbsp;A LITTLE MOMENT. A LASTING MEMORY.</div>
+</main>
+<script>
+const gallery=document.getElementById('gallery'),shotsBox=document.getElementById('shots'),statusEl=document.getElementById('status'),makeBtn=document.getElementById('make'),result=document.getElementById('result'),canvas=document.getElementById('strip');
+let photos=[],theme='champ';
+document.querySelectorAll('.theme').forEach(el=>el.addEventListener('click',()=>{document.querySelectorAll('.theme').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');theme=el.dataset.theme;}));
+gallery.addEventListener('change',async()=>{
+  shotsBox.innerHTML='';photos=[];result.classList.add('hidden');
+  const files=Array.from(gallery.files||[]);
+  if(files.length!==4){statusEl.textContent=`Please select exactly four guest photos. You selected ${files.length}.`;makeBtn.disabled=true;return;}
+  try{
+    for(const file of files){if(!file.type.startsWith('image/'))throw new Error('Please select image files only.');const url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();photos.push({img,url,name:file.name});}
+    photos.forEach((p,i)=>{const fig=document.createElement('figure');const im=document.createElement('img');im.src=p.url;im.alt=`Selected photo ${i+1}`;const cap=document.createElement('figcaption');cap.textContent=`Photo ${i+1}`;fig.append(im,cap);shotsBox.append(fig);});
+    statusEl.textContent='Four photos selected. Ready to create your strip.';makeBtn.disabled=false;
+  }catch(e){statusEl.textContent=e.message||'Could not load those photos. Please try again.';makeBtn.disabled=true;photos=[];}
+});
+function drawStrip(){
+ if(photos.length!==4){alert('Please select exactly four guest photos first. Do not select your MONÉA logo.');return;}
+ const ctx=canvas.getContext('2d'),W=900,H=2700,g=theme==='champ';canvas.width=W;canvas.height=H;
+ const bg=g?'#fff0d8':'#071a35',ink=g?'#29170f':'#f7f3ed',edge=g?'#c58a32':'#d5dce7';
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const grad=ctx.createLinearGradient(0,0,W,H);
+ if(g){grad.addColorStop(0,'#fff8e9');grad.addColorStop(.48,'#f8e7cb');grad.addColorStop(1,'#f0d9b6');}
+ else{grad.addColorStop(0,'#102746');grad.addColorStop(.5,'#071a35');grad.addColorStop(1,'#0b203d');}
+ ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ // Fine glitter flecks, concentrated around the decorative upper and lower sweeps.
+ let seed=20261218;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<6800;i++){
+   const x=rand()*W,y=rand()*H;
+   const edgeZone=(y<260||y>2180);
+   const r=edgeZone?.45+rand()*2.0:.25+rand()*.9;
+   const a=edgeZone?.16+rand()*.48:.04+rand()*.15;
+   ctx.fillStyle=g?`rgba(166,104,25,${a})`:`rgba(225,233,245,${a})`;
+   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+ }
+ // Flowing metallic ribbon arcs at the top and bottom, inspired by the approved reference.
+ function ribbon(top){
+   const sign=top?1:-1,base=top?175:2445;
+   const curves=[
+     [[-70,base-105*sign],[180,base-260*sign],[420,base-190*sign],[970,base-40*sign]],
+     [[-70,base-55*sign],[170,base-190*sign],[510,base-120*sign],[970,base+15*sign]],
+     [[-70,base+5*sign],[220,base-115*sign],[600,base-40*sign],[970,base+70*sign]]
+   ];
+   curves.forEach((q,i)=>{
+     ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);ctx.bezierCurveTo(q[1][0],q[1][1],q[2][0],q[2][1],q[3][0],q[3][1]);
+     ctx.strokeStyle=g?(i===1?'rgba(255,250,230,.96)':'rgba(174,112,34,.88)'):(i===1?'rgba(255,255,255,.96)':'rgba(174,192,216,.9)');
+     ctx.lineWidth=i===1?7:3.5;ctx.shadowColor=g?'rgba(181,119,38,.35)':'rgba(255,255,255,.3)';ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
+   });
+   // Dense sparkling dust follows the sweep lines.
+   for(let i=0;i<1150;i++){
+     const x=rand()*W;
+     const center=top? (90+Math.sin((x/W)*Math.PI*1.35)*78) : (2490-Math.sin((x/W)*Math.PI*1.35)*78);
+     const spread=12+rand()*78,y=center+(rand()-.5)*spread;
+     const r=.5+rand()*2.2;
+     ctx.fillStyle=g?`rgba(181,112,28,${.2+rand()*.58})`:`rgba(226,234,246,${.2+rand()*.58})`;
+     ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+   }
+ }
+ ribbon(true);ribbon(false);
+ // Double fine frame around the complete strip.
+ ctx.strokeStyle=edge;ctx.lineWidth=8;ctx.strokeRect(28,28,W-56,H-56);
+ ctx.lineWidth=2.5;ctx.strokeRect(48,48,W-96,H-96);
+ // Four evenly spaced photo windows with clean metallic borders.
+ const x=112,w=676,h=390,ys=[205,625,1045,1465],filter=document.getElementById('filter').value;
+ photos.forEach((p,i)=>{
+   const y=ys[i];
+   ctx.save();ctx.shadowColor='rgba(25,15,8,.22)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;
+   ctx.fillStyle='#fffaf2';ctx.fillRect(x-12,y-12,w+24,h+24);ctx.restore();
+   ctx.strokeStyle=edge;ctx.lineWidth=6;ctx.strokeRect(x-12,y-12,w+24,h+24);
+   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+   ctx.filter=filter==='mono'?'grayscale(1)':filter==='warm'?'sepia(.25) saturate(1.12)':filter==='soft'?'brightness(1.08) saturate(.82)':'none';
+   const iw=p.img.naturalWidth,ih=p.img.naturalHeight,scale=Math.max(w/iw,h/ih),sw=iw*scale,sh=ih*scale;
+   ctx.drawImage(p.img,(W-sw)/2,y+(h-sh)/2,sw,sh);ctx.restore();
+ });
+ // Three-line event title, set below the four photographs as in the reference artwork.
+ ctx.textAlign='center';ctx.fillStyle=ink;ctx.font='bold 57px Georgia';
+ ctx.fillText('CHARLIE DIVISION',W/2,1975);
+ ctx.fillText('COHESION',W/2,2040);
+ ctx.font='60px Georgia';ctx.fillText('2026',W/2,2110);
+ // Straight horizontal divider.
+ ctx.strokeStyle=edge;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(135,2170);ctx.lineTo(765,2170);ctx.stroke();
+ ctx.fillStyle=ink;ctx.font='23px Arial';
+ ctx.fillText('COHESIVITY  •  CREATIVITY  •  CHOP CHOP-TIVITY',W/2,2245);
+ // Small understated camera-and-leaf mark and MONÉA STUDIO wordmark.
+ ctx.save();ctx.translate(W/2,2375);ctx.strokeStyle=ink;ctx.lineWidth=5;
+ ctx.beginPath();ctx.roundRect(-34,-18,68,46,9);ctx.stroke();
+ ctx.beginPath();ctx.arc(0,5,12,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(14,-20);ctx.quadraticCurveTo(28,-43,45,-33);ctx.quadraticCurveTo(41,-13,14,-20);ctx.stroke();ctx.restore();
+ ctx.fillStyle=ink;ctx.font='15px Arial';ctx.letterSpacing='3px';ctx.fillText('MONÉA STUDIO',W/2,2440);ctx.letterSpacing='0px';
+ result.classList.remove('hidden');result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+makeBtn.addEventListener('click',drawStrip);
+document.getElementById('download').addEventListener('click',()=>{if(!canvas.width){drawStrip();}const a=document.createElement('a');a.download='MONEA-STUDIO-photostrip.png';a.href=canvas.toDataURL('image/png');a.click();});
+document.getElementById('reset').addEventListener('click',()=>{photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];gallery.value='';shotsBox.innerHTML='';statusEl.textContent='Your four selected photos will appear here.';makeBtn.disabled=true;result.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+</script></body></html>
